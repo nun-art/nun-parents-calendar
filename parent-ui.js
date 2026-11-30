@@ -130,7 +130,7 @@ function icsText(items) {
   const stamp = utcStamp(new Date().toISOString());
   const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Nun Academy//Parents Calendar//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:Nün Parents Events Calendar', 'X-WR-TIMEZONE:Asia/Riyadh'];
   for (const e of items) {
-    const info = [e.audience ? 'Audience: ' + e.audience : '', e.allDay ? 'Timing: ' + timeLabel(e) : '', e.description, e.sourceKind === 'document' ? 'Source: Nün Academy Semester 1 2026/2027 document, supplied 30 September 2026.' : 'Source: public Nün Parents Events Google Calendar snapshot.', 'This download is a one-time copy. Check official school communications for updates.'].filter(Boolean).join('\n\n');
+    const info = [e.audience ? 'Audience: ' + e.audience : '', e.allDay ? 'Timing: ' + timeLabel(e) : '', e.description, e.sourceKind === 'document' ? 'Source: Nün Academy approved events documents 2026/2027.' : 'Source: public Nün Parents Events Google Calendar snapshot.', 'This download is a one-time copy. Check official school communications for updates.'].filter(Boolean).join('\n\n');
     lines.push('BEGIN:VEVENT', 'UID:' + escapeICS(e.uid), 'DTSTAMP:' + stamp,
       e.allDay ? 'DTSTART;VALUE=DATE:' + e.start.slice(0, 10).replace(/-/g, '') : 'DTSTART:' + utcStamp(e.start),
       e.allDay ? 'DTEND;VALUE=DATE:' + e.end.slice(0, 10).replace(/-/g, '') : 'DTEND:' + utcStamp(e.end),
@@ -146,8 +146,8 @@ function updateDownload() {
   if (downloadURL) URL.revokeObjectURL(downloadURL);
   downloadURL = URL.createObjectURL(new Blob([icsText(state.events)], {type: 'text/calendar;charset=utf-8'}));
   $('download').href = downloadURL;
-  $('download').download = state.source === 'document' ? 'Nun_Parents_Semester_1_2026_2027.ics' : 'Nun_Parents_Events_2026_2027.ics';
-  $('download').textContent = state.source === 'document' ? 'Download Semester 1 (.ics)' : 'Download events (.ics)';
+  $('download').download = state.source === 'document' ? 'Nun_Parents_Events_2026_2027.ics' : 'Nun_Parents_Events_2026_2027.ics';
+  $('download').textContent = state.source === 'document' ? 'Download events (.ics)' : 'Download events (.ics)';
 }
 function eventDownload(e) {
   const url = URL.createObjectURL(new Blob([icsText([e])], {type: 'text/calendar;charset=utf-8'}));
@@ -159,7 +159,7 @@ function openEvent(e) {
   if (e.audience) body.append(textNode('p', 'For: ' + e.audience));
   body.append(textNode('p', e.location ? 'Location: ' + e.location : 'Location: not specified in this source.'));
   body.append(textNode('div', e.description || 'Further event information has not been provided in this source.', 'description'));
-  body.append(textNode('p', e.sourceKind === 'document' ? 'Source: the school’s Semester 1 document. This card is not a live Google Calendar entry.' : 'Source: public Google Calendar. Dates and details shown are from the latest successful refresh.', 'tiny source-note'));
+  body.append(textNode('p', e.sourceKind === 'document' ? 'Source: the school’s approved events document. This card is not a live Google Calendar entry.' : 'Source: public Google Calendar. Dates and details shown are from the latest successful refresh.', 'tiny source-note'));
   const actions = textNode('div', '', 'buttons');
   function link(title, url) { const a = textNode('a', title, 'button outline'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; actions.append(a); }
   if (e.sourceKind !== 'document') {
@@ -167,7 +167,7 @@ function openEvent(e) {
     const eventLink = eventId && /^[a-zA-Z0-9_-]+$/.test(eventId) ? 'https://calendar.google.com/calendar/event?eid=' + encodeURIComponent(btoa(eventId + ' ' + CALENDAR_ID)) : CALENDAR_LINK;
     link('Open in Google Calendar', eventLink);
   } else {
-    const params = new URLSearchParams({action: 'TEMPLATE', text: e.title, dates: e.allDay ? e.start.replace(/-/g, '') + '/' + e.end.replace(/-/g, '') : utcStamp(e.start) + '/' + utcStamp(e.end), details: e.description + '\n\nSource: school Semester 1 document. This is a separate one-time copy.', location: e.location, ctz: TZ});
+    const params = new URLSearchParams({action: 'TEMPLATE', text: e.title, dates: e.allDay ? e.start.replace(/-/g, '') + '/' + e.end.replace(/-/g, '') : utcStamp(e.start) + '/' + utcStamp(e.end), details: e.description + '\n\nSource: school approved events document. This is a separate one-time copy.', location: e.location, ctz: TZ});
     link('Add a copy to Google Calendar', 'https://calendar.google.com/calendar/render?' + params);
   }
   const save = textNode('button', 'Download this event (.ics)', 'button outline'); save.type = 'button'; save.addEventListener('click', () => eventDownload(e)); actions.append(save);
@@ -204,7 +204,7 @@ $('copy-feed').addEventListener('click', async () => { try { await navigator.cli
 
 function applyEvents(items) { state.events = items.slice().sort((a, b) => parseDate(a.start) - parseDate(b.start)); rebuildMonths(); updateDownload(); render(); }
 function fallbackNotice(message, managerHelp) {
-  const notice = $('feed-notice'); notice.hidden = false; notice.replaceChildren(textNode('strong', 'Semester 1 · School-published schedule'), textNode('p', message));
+  const notice = $('feed-notice'); notice.hidden = false; notice.replaceChildren(textNode('strong', 'Semesters 1 and 2 · School-published schedule'), textNode('p', message));
   if (managerHelp) {
     const details = document.createElement('details'); details.append(textNode('summary', 'For the school calendar manager'));
     details.append(textNode('p', 'Google’s public feed is hiding event details. In Google Calendar → Settings → Nün Parents Events Calendar → Access permissions for events, choose “See all event details” next to “Make available to public”. This makes event details visible to anyone. Apply this only to the parents events calendar, not your personal calendar. Card refreshes are scheduled every 30 minutes and may be delayed.'));
@@ -229,11 +229,10 @@ async function refresh() {
     if (state.restricted || data.syncError) {
       // Do not reconcile conflicting Semester 1 dates from two different sources.
       // Keep the document complete while live data is restricted; only add readable S2.
-      const s2 = named.filter(e => e.semester === 's2');
-      state.source = s2.length ? 'mixed' : 'document';
-      applyEvents([...documentEvents, ...s2]);
-      fallbackNotice('These Semester 1 cards and downloads use the school document supplied on 30 September 2026. Live event details are not fully public yet. The Google Calendar remains below; please check official school updates for changes.', true);
-      $('sync-status').textContent = 'School document · ' + documentEvents.length + ' Semester 1 events · Google details currently limited';
+      state.source = 'document';
+      applyEvents(documentEvents);
+      fallbackNotice('These cards and downloads use the approved Semester 1 and Semester 2 school documents. Live event details are not fully public yet. The Google Calendar remains below; please check official school updates for changes.', true);
+      $('sync-status').textContent = 'School document · ' + documentEvents.length + ' school events · Google details currently limited';
     } else {
       state.source = 'google'; applyEvents(named); $('feed-notice').hidden = true;
       const synced = data.lastSynced ? new Date(data.lastSynced) : null;
@@ -242,13 +241,13 @@ async function refresh() {
     }
   } catch (_) {
     state.failed = true; state.source = 'document'; applyEvents(documentEvents);
-    fallbackNotice('The online update could not be checked. These cards and downloads use the school’s Semester 1 document, not live updates. Please check official communications for changes.', false);
-    $('sync-status').textContent = 'School document · ' + documentEvents.length + ' Semester 1 events · Online refresh unavailable';
+    fallbackNotice('The online update could not be checked. These cards and downloads use the school’s approved events document, not live updates. Please check official communications for changes.', false);
+    $('sync-status').textContent = 'School document · ' + documentEvents.length + ' school events · Online refresh unavailable';
   } finally { refreshing = false; $('refresh').disabled = false; }
 }
 // Render useful, searchable cards immediately, even with no network response.
 applyEvents(documentEvents);
-$('sync-status').textContent = 'Semester 1 school schedule · checking public Google updates…';
+$('sync-status').textContent = 'School-year schedule · checking public Google updates…';
 $('refresh').addEventListener('click', refresh);
 refresh();
 setInterval(() => { if (!document.hidden) refresh(); }, 300000);
