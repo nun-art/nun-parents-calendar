@@ -147,6 +147,12 @@
       .controls { padding: 15px; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    .semester-announcement { background: #fff8ef; border: 1px solid #dbc3a6; border-left: 5px solid var(--gold); border-radius: 12px; padding: 19px 22px; margin-bottom: 26px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .semester-announcement h2 { font-size: 20px; margin: 0 0 4px; }
+    .semester-announcement p { margin: 0; color: var(--muted); font-size: 14px; }
+    .semester-announcement .button { flex-shrink: 0; }
+    @media (max-width: 620px) { .semester-announcement { align-items: flex-start; flex-direction: column; gap: 13px; padding: 17px; } }
   </style>
   <script src="./semester-one.js?v=20261130-s2-approved" defer></script>
   <script src="./parent-ui.js?v=20261130-s2-approved" defer></script>
@@ -170,6 +176,14 @@
     </div>
   </section>
   <main class="wrap">
+    <section class="semester-announcement" aria-labelledby="semester-announcement-heading">
+      <div>
+        <h2 id="semester-announcement-heading">Semester 2 events are now live!</h2>
+        <p>Explore the January–June 2027 schedule and plan ahead for school events, parent activities and holidays.</p>
+      </div>
+      <a class="button" id="view-semester-two" href="#browse">View Semester 2 Events</a>
+    </section>
+
     <section aria-labelledby="upcoming-heading">
       <div class="section-head"><div><h2 id="upcoming-heading">Coming up next</h2><p>Upcoming and ongoing events at a glance.</p></div><a href="#browse">Browse all ↓</a></div>
       <div id="upcoming" class="cards"><div class="empty">Loading upcoming events…</div></div>
@@ -241,5 +255,14 @@
   </main>
   <footer><div class="wrap"><span>Nün Academy · Kunskapsskolan, Jeddah</span><a href="https://www.nunacademy.com" target="_blank" rel="noopener">School website ↗</a></div></footer>
   <dialog id="event-dialog" aria-labelledby="event-title"><div class="dialog-head"><h2 id="event-title"></h2><button id="close-dialog" type="button" class="close" aria-label="Close event details">×</button></div><div id="event-body" class="dialog-body"></div></dialog>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      document.getElementById('view-semester-two').addEventListener('click', function () {
+        document.getElementById('reset').click();
+        document.querySelector('[data-sem="s2"]').click();
+      });
+    });
+  </script>
 </body>
 </html>
