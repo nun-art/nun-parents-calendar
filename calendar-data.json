@@ -3,9 +3,9 @@
   "calendarName": "Nün Parents Events Calendar | 2026–2027",
   "source": "https://calendar.google.com/calendar/ical/c_de33ef4171ba5b6f2b53f141f01f626b06bc435d997772736afcef09507880e6%40group.calendar.google.com/public/basic.ics",
   "timeZone": "Asia/Riyadh",
-  "lastSynced": "2026-12-15T23:19:25.824986+00:00",
+  "lastSynced": "2026-12-16T10:19:30.019467+00:00",
   "refreshMinutes": 30,
-  "restrictedCount": 4,
+  "restrictedCount": 6,
   "events": [
     {
       "id": "f213874935f46886e219",
@@ -20,7 +20,7 @@
       "startDay": "2026-10-27",
       "endDay": "2026-10-27",
       "semester": "s1",
-      "updated": "2026-12-16T02:19:25+03:00"
+      "updated": "2026-12-16T13:19:29+03:00"
     },
     {
       "id": "45c0864332ed0f788df0",
@@ -35,7 +35,7 @@
       "startDay": "2026-10-29",
       "endDay": "2026-10-29",
       "semester": "s1",
-      "updated": "2026-12-16T02:19:25+03:00"
+      "updated": "2026-12-16T13:19:29+03:00"
     },
     {
       "id": "c0ef91b29b783f9a0315",
@@ -50,7 +50,7 @@
       "startDay": "2026-11-17",
       "endDay": "2026-11-17",
       "semester": "s1",
-      "updated": "2026-12-16T02:19:25+03:00"
+      "updated": "2026-12-16T13:19:29+03:00"
     },
     {
       "id": "f4b1d2c6ae273f8987df",
@@ -65,7 +65,37 @@
       "startDay": "2026-11-17",
       "endDay": "2026-11-17",
       "semester": "s1",
-      "updated": "2026-12-16T02:19:25+03:00"
+      "updated": "2026-12-16T13:19:29+03:00"
+    },
+    {
+      "id": "dc1edf5a95171c3fc6a4",
+      "uid": "859acb3428aa46e1b8b96b86a07a8a0f@google.com",
+      "title": "Busy",
+      "description": "",
+      "location": "",
+      "start": "2026-12-21T13:30:00+03:00",
+      "end": "2026-12-21T15:00:00+03:00",
+      "allDay": false,
+      "status": "confirmed",
+      "startDay": "2026-12-21",
+      "endDay": "2026-12-21",
+      "semester": "s1",
+      "updated": "2026-12-16T13:19:29+03:00"
+    },
+    {
+      "id": "99ce434538e4e527dd59",
+      "uid": "2iu2nk7qkfveq8iov8tdfhej51@google.com",
+      "title": "Busy",
+      "description": "",
+      "location": "",
+      "start": "2026-12-21T15:00:00+03:00",
+      "end": "2026-12-21T16:30:00+03:00",
+      "allDay": false,
+      "status": "confirmed",
+      "startDay": "2026-12-21",
+      "endDay": "2026-12-21",
+      "semester": "s1",
+      "updated": "2026-12-16T13:19:29+03:00"
     }
   ]
 }
