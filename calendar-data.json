@@ -3,25 +3,10 @@
   "calendarName": "Nün Parents Events Calendar | 2026–2027",
   "source": "https://calendar.google.com/calendar/ical/c_de33ef4171ba5b6f2b53f141f01f626b06bc435d997772736afcef09507880e6%40group.calendar.google.com/public/basic.ics",
   "timeZone": "Asia/Riyadh",
-  "lastSynced": "2026-12-28T08:21:01.685597+00:00",
+  "lastSynced": "2026-12-28T19:27:58.177955+00:00",
   "refreshMinutes": 30,
-  "restrictedCount": 5,
+  "restrictedCount": 4,
   "events": [
-    {
-      "id": "45c0864332ed0f788df0",
-      "uid": "5niq2o865jj4oq46pf9jgm3f2d@google.com",
-      "title": "Busy",
-      "description": "",
-      "location": "",
-      "start": "2026-10-29T09:00:00+03:00",
-      "end": "2026-10-29T12:00:00+03:00",
-      "allDay": false,
-      "status": "confirmed",
-      "startDay": "2026-10-29",
-      "endDay": "2026-10-29",
-      "semester": "s1",
-      "updated": "2026-12-28T11:21:01+03:00"
-    },
     {
       "id": "c0ef91b29b783f9a0315",
       "uid": "6e9cvelan2ik9g3lgoii6881t9@google.com",
@@ -35,7 +20,7 @@
       "startDay": "2026-11-17",
       "endDay": "2026-11-17",
       "semester": "s1",
-      "updated": "2026-12-28T11:21:01+03:00"
+      "updated": "2026-12-28T22:27:58+03:00"
     },
     {
       "id": "f4b1d2c6ae273f8987df",
@@ -50,7 +35,7 @@
       "startDay": "2026-11-17",
       "endDay": "2026-11-17",
       "semester": "s1",
-      "updated": "2026-12-28T11:21:01+03:00"
+      "updated": "2026-12-28T22:27:58+03:00"
     },
     {
       "id": "dc1edf5a95171c3fc6a4",
@@ -65,7 +50,7 @@
       "startDay": "2026-12-21",
       "endDay": "2026-12-21",
       "semester": "s1",
-      "updated": "2026-12-28T11:21:01+03:00"
+      "updated": "2026-12-28T22:27:58+03:00"
     },
     {
       "id": "99ce434538e4e527dd59",
@@ -80,7 +65,7 @@
       "startDay": "2026-12-21",
       "endDay": "2026-12-21",
       "semester": "s1",
-      "updated": "2026-12-28T11:21:01+03:00"
+      "updated": "2026-12-28T22:27:58+03:00"
     }
   ]
 }
